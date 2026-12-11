@@ -2,7 +2,7 @@
 
 Microservicio REST desarrollado para la asignatura de DevOps. Administra el catálogo de categorías de libros de la Biblioteca Online y se registra en Eureka para que los demás microservicios del sistema lo puedan descubrir.
 
-Este README está dividido en tres partes: la [Evaluación Parcial 1](#evaluación-parcial-1) (microservicio, GitFlow y pipeline de integración continua básico), la [Evaluación Parcial 2](#evaluación-parcial-2) (contenedores, orquestación, pruebas con reportes, análisis de seguridad y publicación de la imagen) y la [Evaluación Parcial 3](#evaluación-parcial-3) (observabilidad, despliegue en Kubernetes y políticas de cumplimiento).
+Este README está dividido en cuatro partes: la [Evaluación Parcial 1](#evaluación-parcial-1) (microservicio, GitFlow y pipeline de integración continua básico), la [Evaluación Parcial 2](#evaluación-parcial-2) (contenedores, orquestación, pruebas con reportes, análisis de seguridad y publicación de la imagen), la [Evaluación Parcial 3](#evaluación-parcial-3) (observabilidad, despliegue en Kubernetes y políticas de cumplimiento) y el [Examen Final](#examen-final) (resumen de la materia del semestre).
 
 ## Integrantes
 
@@ -35,10 +35,7 @@ Este README está dividido en tres partes: la [Evaluación Parcial 1](#evaluaci�
 - [Seguridad: SCA y SAST](#seguridad-sca-y-sast)
 - [Publicación de la imagen](#publicación-de-la-imagen)
 - [Trazabilidad y calidad](#trazabilidad-y-calidad)
-- [Limitaciones y mejoras](#limitaciones-y-mejoras)
-- [Tecnologías agregadas](#tecnologías-agregadas)
 - [Uso de IA en esta evaluación](#uso-de-ia-en-esta-evaluación)
-- [Conclusiones](#conclusiones)
 
 **Evaluación Parcial 3**
 
@@ -48,12 +45,21 @@ Este README está dividido en tres partes: la [Evaluación Parcial 1](#evaluaci�
 - [IE1: Monitoreo y logs](#ie1-monitoreo-y-logs)
 - [IE2: Despliegue en Kubernetes](#ie2-despliegue-en-kubernetes)
 - [IE3: Dashboards](#ie3-dashboards)
-- [IE4: Cómo esto ayuda a tomar decisiones](#ie4-cómo-esto-ayuda-a-tomar-decisiones)
 - [IE5: Políticas de cumplimiento](#ie5-políticas-de-cumplimiento)
 - [IE6: El pipeline se detiene ante fallas](#ie6-el-pipeline-se-detiene-ante-fallas)
 - [Problemas encontrados y cómo se resolvieron](#problemas-encontrados-y-cómo-se-resolvieron)
 - [Uso de inteligencia artificial](#uso-de-inteligencia-artificial-1)
 - [Reflexiones individuales](#reflexiones-individuales)
+
+**Examen Final**
+
+- [De qué trata](#de-qué-trata-2)
+- [Parcial 1: GitFlow e integración continua](#parcial-1-gitflow-e-integración-continua)
+- [Parcial 2: Docker, pruebas y seguridad](#parcial-2-docker-pruebas-y-seguridad)
+- [Parcial 3: Kubernetes y observabilidad](#parcial-3-kubernetes-y-observabilidad)
+- [Diferencias con lo visto en clases](#diferencias-con-lo-visto-en-clases)
+- [Qué aprendí en el semestre](#qué-aprendí-en-el-semestre)
+- [Uso de inteligencia artificial](#uso-de-inteligencia-artificial-en-el-examen)
 
 ---
 
@@ -257,7 +263,7 @@ Usamos tags anotados para marcar las versiones del proyecto:
 | Tag | Descripción |
 |---|---|
 | `v1.0` | Versión base del microservicio |
-| `v1.1` | Hotfix de un bug crítico en la validación por ID |
+| `v1.1` | Actualización del endpoint y validación de datos (Pull Requests #1 y #2) |
 
 ```bash
 git checkout main
@@ -265,6 +271,8 @@ git pull origin main
 git tag -a v1.1 -m "Hotfix de validación por ID"
 git push origin v1.1
 ```
+
+El tag `v1.1` se creó para el hotfix de validación por ID, pero quedó apuntando a un commit anterior a su fusión. El hotfix está en `main` desde el Pull Request #4.
 
 ## Tecnologías usadas
 
@@ -797,3 +805,195 @@ Tambien tuve un error con la version de spring boot. Me ayude un poco con IA par
 
 El trivy nos detecto vulnerabilidades y el pipeline no lo dejo pasar porque encontro esa falla. Eso es bueno, porque nos hace ver que nuestro sistema funciona y esta apto para detectar vulnerabilidades.
 
+---
+
+# Examen Final
+
+Esta parte resume la materia del semestre y muestra dónde se aplicó cada tema en `ms_categoria`. El detalle de cada implementación está en las tres evaluaciones anteriores.
+
+## De qué trata
+
+Durante el semestre trabajamos sobre un solo proyecto, el microservicio `ms_categoria`, y en cada parcial automatizamos una etapa más de su ciclo de vida:
+
+| Evaluación | Qué se agregó | Hasta dónde llega un cambio |
+|---|---|---|
+| Parcial 1 | GitFlow, Pull Requests y un pipeline básico | El código se revisa, se compila y se prueba automáticamente |
+| Parcial 2 | Docker, cobertura, análisis de seguridad y publicación | Además, se convierte en una imagen publicada en `ghcr.io` |
+| Parcial 3 | Kubernetes, observabilidad y políticas de cumplimiento | Además, la imagen se escanea, se despliega en Kubernetes y se verifica |
+
+Cada parcial necesita la anterior: el pipeline parte desde un repositorio ordenado, y Kubernetes despliega la imagen que construyó el pipeline.
+
+## Parcial 1: GitFlow e integración continua
+
+### Cultura DevOps
+
+DevOps une desarrollo (*Development*) y operaciones (*Operations*) para entregar software más rápido y con menos errores.
+
+| Pilar | Qué significa | En el proyecto |
+|---|---|---|
+| Colaboración | El equipo comparte la responsabilidad del software | Cada integrante trabaja en su rama y el otro revisa el Pull Request |
+| Automatización | Las tareas repetitivas no se hacen a mano | El pipeline compila, prueba, analiza, publica y despliega |
+| Mejora continua | Se aprende de los errores | Cada falla se corrigió y se documentó (ver [Problemas encontrados](#problemas-encontrados-y-cómo-se-resolvieron)) |
+
+### Git y modelos de ramas
+
+Git es un sistema de control de versiones distribuido: guarda el historial del código y permite volver atrás. Una rama es una línea de desarrollo independiente, que no afecta al código principal hasta que se fusiona.
+
+| Modelo | Cómo funciona | Cuándo conviene |
+|---|---|---|
+| GitFlow | Ramas `main`, `develop`, `feature`, `release` y `hotfix` | Versiones planificadas y necesidad de estabilidad |
+| GitHub Flow | Solo `main` y ramas cortas que entran por Pull Request | Equipos que despliegan cada cambio aprobado |
+| Trunk-Based Development | Todos integran muy seguido en una rama principal | Entregas muy frecuentes, con pruebas automatizadas robustas |
+
+Usamos un GitFlow simplificado, sin ramas `release`: el Pull Request de `develop` a `main` cumple ese papel. La rama `hotfix/arreglo-validacion` entró directo a `main` con el Pull Request #4. La justificación está en [Por qué GitFlow](#por-qué-gitflow).
+
+### GitHub Actions
+
+Es la plataforma de CI/CD de GitHub. **CI** (integración continua) compila y prueba cada cambio. **CD** (entrega o despliegue continuo) lo deja publicado o desplegado sin pasos manuales.
+
+| Concepto | Qué es | En el proyecto |
+|---|---|---|
+| Workflow | Proceso automatizado, escrito en YAML | `.github/workflows/maven.yml` |
+| Trigger | Evento que inicia el workflow | `push` y `pull_request` en `develop` y `main`, y `workflow_dispatch` (manual) |
+| Job | Grupo de pasos que corre en una máquina | 6 jobs, numerados 1, 2, 3a, 3b, 4 y 5 |
+| Runner | Máquina que ejecuta el job | `ubuntu-latest`, de GitHub |
+| Step | Cada paso: `run` ejecuta un comando y `uses` una acción ya hecha | `run: mvn -B clean verify`, `uses: actions/checkout@v7` |
+| Secret | Valor protegido que no se muestra en los logs | `SONAR_TOKEN` |
+
+### Documentación y convenciones
+
+Documentar el repositorio permite que cualquier integrante entienda el proyecto, lo levante y lo modifique.
+
+| Práctica | En el proyecto |
+|---|---|
+| README en Markdown | Propósito, instalación, uso de la API y decisiones del equipo |
+| Conventional Commits | Prefijos `feat:`, `fix:`, `docs:` y `ci:` para saber qué tipo de cambio es |
+| Nombres de rama | `feature/*`, `fix/*`, `hotfix/*` y `docs/*` |
+| Pull Request | El otro integrante revisa el cambio antes de fusionarlo |
+
+## Parcial 2: Docker, pruebas y seguridad
+
+### Dockerfile multi-stage
+
+Una **imagen** es una plantilla con la aplicación y sus dependencias. Un **contenedor** es esa imagen en ejecución. El **Dockerfile** tiene las instrucciones para construirla.
+
+Con *multi-stage* se separa construir de ejecutar:
+
+1. La etapa `build` usa el JDK 17 y Maven para compilar el JAR.
+2. La etapa final usa solo el JRE 17 y copia el JAR con `COPY --from=build`.
+
+La imagen final queda más liviana y sin herramientas de compilación. `pom.xml` se copia antes que `src` para reutilizar las dependencias en caché. La aplicación corre con el usuario `10001`, no como root.
+
+### Docker Compose
+
+Define y levanta varios contenedores con un solo archivo YAML. En el proyecto levanta MySQL y el microservicio en el PC.
+
+- **`depends_on`** por sí solo espera a que el contenedor haya iniciado, no a que esté listo.
+- **`healthcheck`** con `condition: service_healthy` hace que el microservicio espere a que MySQL responda.
+- **El volumen `mysql_datos`** conserva los datos aunque se borre el contenedor.
+
+### Pruebas y cobertura
+
+| Herramienta | Qué pregunta responde |
+|---|---|
+| Surefire | ¿Pasaron las pruebas? |
+| JaCoCo | ¿Qué parte del código recorrieron las pruebas? |
+
+El job 1 falla si una prueba falla o si la cobertura baja de 80% en líneas o en ramas. Una cobertura alta no asegura que no haya errores: indica qué código se ejecutó, no que el resultado sea correcto. Las pruebas usan H2 en memoria, no MySQL.
+
+### Seguridad en el pipeline
+
+DevSecOps integra la seguridad desde las primeras etapas, no al final.
+
+| Análisis | Qué revisa | Herramienta |
+|---|---|---|
+| SCA | Dependencias de terceros | Dependabot y Trivy (`image`) |
+| SAST | Código propio, sin ejecutarlo | SonarQube Cloud |
+| DAST | Aplicación en ejecución, simulando ataques | No implementado |
+| Secretos | Contraseñas y tokens en todo el historial | Gitleaks |
+
+La justificación está en [¿Por qué usamos SCA y SAST?](#por-qué-usamos-sca-y-sast).
+
+## Parcial 3: Kubernetes y observabilidad
+
+### Kubernetes
+
+Orquesta contenedores: se declara el estado deseado en YAML y Kubernetes se encarga de mantenerlo.
+
+| Objeto | Qué hace | En el proyecto |
+|---|---|---|
+| Namespace | Separa recursos dentro del cluster | `biblioteca` y `monitoring` |
+| Deployment | Define la imagen, las réplicas y cómo se actualiza | `ms-categoria` |
+| Pod | Unidad que ejecuta uno o más contenedores | MySQL junto a su `mysqld-exporter` |
+| Service | Nombre y dirección estables; reparte el tráfico entre los pods | `mysql`, usado en `DB_HOST` |
+| Secret | Guarda credenciales | `mysql-credentials` |
+
+- **Liveness:** si falla, Kubernetes reinicia el contenedor.
+- **Readiness:** si falla, el pod deja de recibir tráfico. Incluye la conexión a la base de datos.
+- **RollingUpdate** con `maxUnavailable: 0`: el pod anterior sigue atendiendo hasta que el nuevo esté listo. Para volver a la versión anterior se usa `kubectl rollout undo`.
+- **`requests` y `limits`:** lo que se reserva y el máximo que el contenedor puede usar.
+
+### Monitoreo y observabilidad
+
+El **monitoreo** responde "¿está funcionando el sistema?". La **observabilidad** responde "¿por qué no está funcionando?".
+
+| Pilar | Qué es | En el proyecto | En AWS |
+|---|---|---|---|
+| Métricas | Valores numéricos en el tiempo | Prometheus | CloudWatch Metrics |
+| Logs | Registro de eventos | Loki y Alloy | CloudWatch Logs |
+| Trazas | Recorrido de una solicitud | Jaeger | AWS X-Ray |
+
+Grafana reúne los tres en un dashboard. Juntos reducen el tiempo medio de resolución de un incidente (MTTR): la métrica avisa, la traza muestra dónde ocurrió y el log explica qué pasó. Prometheus evalúa 6 alertas, pero todavía no envía notificaciones; en AWS eso lo hace SNS.
+
+### Políticas de cumplimiento
+
+Son reglas que se revisan automáticamente en cada cambio. Cada job funciona como un *gate*: si no se cumple, el pipeline se detiene y nada se publica ni se despliega. La lista completa está en [IE5: Políticas de cumplimiento](#ie5-políticas-de-cumplimiento).
+
+**Caso real:** Trivy encontró 10 CVE CRITICAL que venían con Spring Boot 4.0.6 y bloqueó la imagen hasta que se actualizó la versión (ver [IE6](#ie6-el-pipeline-se-detiene-ante-fallas)).
+
+### Istio y Kiali
+
+Un *service mesh* es una capa que maneja la comunicación entre microservicios sin cambiar su código. **Istio** controla el tráfico, lo cifra con mTLS y entrega métricas. **Kiali** muestra en un gráfico cómo se comunican los servicios.
+
+| Modo de Istio | Dónde corre el proxy |
+|---|---|
+| Sidecar | Un proxy Envoy dentro de cada pod |
+| Ambient | Un proxy (`ztunnel`) por nodo, con menor consumo |
+
+Lo vimos en clases, pero no está implementado en este proyecto.
+
+## Diferencias con lo visto en clases
+
+| Visto en clases | En el proyecto |
+|---|---|
+| Docker Hub | GitHub Container Registry (`ghcr.io`) |
+| Snyk | Dependabot y Trivy |
+| Amazon EKS | Kubernetes local: `kind` en el pipeline y Docker Desktop en el PC |
+| CloudWatch y SNS | Prometheus, Loki, Jaeger y Grafana, sin notificaciones |
+| Istio y Kiali | No implementado |
+
+El microservicio corre con 1 réplica y sin autoescalado (HPA). El motivo de no usar AWS está en [Decisión: Kubernetes local en vez de AWS](#decisión-kubernetes-local-en-vez-de-aws).
+
+**Por qué tomamos estas decisiones**
+
+- **GHCR:** la imagen vive en el mismo GitHub del proyecto y el pipeline la publica con permisos mínimos: leer el código y publicar la imagen, nada más.
+- **Sin Istio ni Kiali:** tenemos un solo microservicio, que no se conecta con nada excepto su base de datos, así que no tenía sentido agregarlos. Además, ya teníamos implementados Prometheus, Grafana y Jaeger.
+- **1 réplica y sin HPA:** trabajamos en local, con los recursos del PC. La aplicación es *stateless*, así que para escalarla agregaríamos un HPA.
+
+## Qué aprendí en el semestre
+
+### Reflexión final de Manuel Mora
+
+Durante este semestre aprendi a lo largo de este curso de devOps como ocupar git hub y entender como funciona junto sus modelos de ramificacion; Incluyendo docker file con docker compose para levantar el proyecto
+
+Que semestre anterior no aprendi muy bien el concepto de docker, ahora a gracias a devops tengo conocimientos mas firmes sobre docker y me siento mas preparado.
+
+Sobre el pipeline, aprendi construir o implementar reportes jacoco desde actions, y empaquetar y publicar una imagen docker. (Yo cause el error de la version v6), pero gracias a mi compañero abel, me ayudo solucionar la version y poder ejecutar correctamente el pipeline, permitiendo visualizar las pruebas unitarias gracias al reporte jacoco, junto el package en github de la imagen docker.
+
+realmente me costo entender los conceptos al no tener una cuenta de AWS para cloudwach y no poder practicar de forma constante, pero gracias a las tecnologias , grabaciones de clases y maleta de ava, pude escalar mis conocimientos desarrollando kubernetes local y configurar un despliegue local talvez no fue una forma de buenas practicas, pero para engrandecer mis conocimientos, junto mi compañero abel aylas mi compañero de trabajo, he implementado esta evalucion todo lo necesario, logs, trazas, metricas. fortaleciendome para mi proximo año.
+
+### Reflexión final de Abel Aylas
+
+## Uso de inteligencia artificial en el examen
+
+Usamos Claude para redacción y ayuda de explicación de materia a partir de los PPT del AVA.
