@@ -994,6 +994,16 @@ realmente me costo entender los conceptos al no tener una cuenta de AWS para clo
 
 ### Reflexión final de Abel Aylas
 
+En este ramo de DevOps aprendí a usar GitHub de verdad, con sus ramas y cómo se organiza un proyecto cuando se trabaja en equipo. También aprendí a usar Dockerfile y Docker Compose para levantar el proyecto. El semestre pasado Docker no lo había entendido muy bien, así que ahora me siento mucho más seguro con ese tema.
+
+Del pipeline aprendí a armar el reporte de JaCoCo desde las actions y a publicar la imagen de Docker en GitHub. Fue entretenido ver las pruebas unitarias corriendo solas y el paquete subido sin hacer nada a mano. Con errores igual, pero de esos se aprende más.
+
+Lo que más me costó fue la parte de monitoreo, porque no tenía cuenta de AWS y no pude practicar CloudWatch como quería. Igual me las arreglé con las grabaciones de clases y el material del aula virtual, y terminé haciendo Kubernetes y el despliegue en local. Sé que no es lo más ordenado ni lo que se haría en la vida real, pero me sirvió para aprender, y así pude dejar listo lo que pedía la evaluación: logs, trazas y métricas.
+
+Quiero agradecerle a Manuel, mi compañero. Nos ayudamos harto durante todo el proyecto, nos explicábamos las cosas cuando alguno no entendía y entre los dos pudimos sacarlo adelante. Trabajar con él hizo todo más fácil.
+
+Me voy con más base para el próximo año.
+
 ## Uso de inteligencia artificial en el examen
 
 Usamos Claude para redacción y ayuda de explicación de materia a partir de los PPT del AVA.
